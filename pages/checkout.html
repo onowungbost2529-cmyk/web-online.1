@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="th">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f7f7f3" />
+		<meta name="description" content="ตรวจสอบสรุปรายการก่อนสั่งซื้อจาก SecondHand-Store" />
+		<title>สรุปรายการสั่งซื้อ | SecondHand-Store</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/style.css" />
+		<link rel="stylesheet" href="../css/home.css" />
+		<link rel="stylesheet" href="../css/cart.css" />
+		<link rel="stylesheet" href="../css/responsive.css" />
+		<script src="../js/products.js" defer></script>
+		<script src="../js/auth.js" defer></script>
+		<script src="../js/checkout.js" defer></script>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="header-inner">
+				<a class="brand" href="../index.html#home" aria-label="SecondHand-Store หน้าหลัก">
+					<span class="brand-mark" aria-hidden="true">S<span>H</span></span>
+					<span class="brand-name">SecondHand<span>-Store</span><small>PRE-LOVED, RE-ADMIRED</small></span>
+				</a>
+				<button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainNav">
+					<span></span><span></span>
+				</button>
+				<nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+					<a class="nav-link" href="../index.html#home">หน้าหลัก</a>
+					<a class="nav-link" href="../index.html#collections">หมวดสินค้า</a>
+					<a class="nav-link" href="products.html">สินค้าทั้งหมด</a>
+					<a class="nav-link" href="../index.html#footer">เกี่ยวกับเรา</a>
+					<a class="nav-link is-current" href="cart.html">ตะกร้า <span class="cart-nav-count" id="cartCount">0</span></a>
+					<a class="nav-link" data-member-link href="login.html">เข้าสู่ระบบ</a>
+				</nav>
+			</div>
+		</header>
+
+		<main class="cart-page page-shell">
+			<nav class="detail-breadcrumb" aria-label="เส้นทางนำทาง">
+				<a href="../index.html#home">หน้าหลัก</a><span aria-hidden="true">/</span><a href="cart.html">ตะกร้าสินค้า</a><span aria-hidden="true">/</span><span>สรุปรายการสั่งซื้อ</span>
+			</nav>
+			<section aria-labelledby="checkoutTitle">
+				<div class="cart-heading">
+					<div><p class="eyebrow eyebrow-dark">ORDER REVIEW</p><h1 id="checkoutTitle">สรุปรายการสั่งซื้อ</h1></div>
+					<p class="cart-item-count" id="checkoutItemCount" aria-live="polite"></p>
+				</div>
+				<p class="checkout-notice">โหมดทดลอง: คำสั่งซื้อและข้อมูลจัดส่งจะบันทึกไว้ในเบราว์เซอร์นี้เท่านั้น ไม่มีการชำระเงินจริง</p>
+				<div class="cart-error" id="checkoutError" role="alert" hidden></div>
+				<section class="checkout-confirmation" id="checkoutConfirmation" aria-labelledby="confirmationTitle" hidden>
+					<p class="eyebrow eyebrow-dark">ORDER SAVED</p>
+					<h2 id="confirmationTitle">บันทึกคำสั่งซื้อทดลองแล้ว</h2>
+					<p>หมายเลขคำสั่งซื้อ <strong id="confirmationOrderId"></strong></p>
+					<p class="checkout-confirmation-note">รายการนี้เป็นข้อมูลทดลองที่บันทึกในเบราว์เซอร์ ยังไม่มีการชำระเงินหรือส่งคำสั่งซื้อไปยังร้าน</p>
+					<div class="checkout-confirmation-actions">
+						<a class="button button-dark" href="order-history.html">ดูประวัติการสั่งซื้อ <span aria-hidden="true">↗</span></a>
+						<a class="cart-continue-link" href="products.html">กลับไปเลือกซื้อสินค้า</a>
+					</div>
+				</section>
+				<div class="cart-empty" id="checkoutEmpty" hidden>
+					<span aria-hidden="true">✳</span>
+					<h2>ไม่มีสินค้าให้ตรวจสอบ</h2>
+					<p>เพิ่มสินค้าลงตะกร้าก่อนดำเนินการสั่งซื้อ</p>
+					<a class="button button-dark" href="products.html">กลับไปเลือกซื้อสินค้า <span aria-hidden="true">↗</span></a>
+				</div>
+				<div class="cart-layout" id="checkoutLayout" hidden>
+					<div class="checkout-items" id="checkoutItems" aria-label="รายการที่จะสั่งซื้อ"></div>
+					<aside class="cart-summary" aria-labelledby="checkoutSummaryTitle">
+						<p class="eyebrow eyebrow-dark">ORDER SUMMARY</p>
+						<h2 id="checkoutSummaryTitle">ยอดรวมรายการ</h2>
+						<div class="cart-summary-row"><span>จำนวนสินค้า</span><strong id="checkoutQuantity">0 ชิ้น</strong></div>
+						<div class="cart-summary-row cart-total-row"><span>ยอดรวมสินค้า</span><strong id="checkoutTotal">฿0</strong></div>
+						<p class="cart-shipping-note">ยังไม่รวมค่าจัดส่ง</p>
+						<p class="checkout-member-info" id="checkoutMemberInfo"></p>
+						<form class="checkout-order-form" id="checkoutOrderForm">
+							<label for="shippingAddress">ที่อยู่จัดส่ง</label>
+							<textarea id="shippingAddress" name="address" rows="3" maxlength="500" autocomplete="street-address" required></textarea>
+							<label for="paymentMethod">วิธีชำระเงิน</label>
+							<select id="paymentMethod" name="paymentMethod" required>
+								<option value="โอนเงินผ่านธนาคาร">โอนเงินผ่านธนาคาร</option>
+								<option value="เก็บเงินปลายทาง">เก็บเงินปลายทาง</option>
+								<option value="บัตรเครดิต (ทดลอง)">บัตรเครดิต (ทดลอง)</option>
+							</select>
+							<p class="auth-message" id="checkoutOrderMessage" role="alert" aria-live="polite"></p>
+							<button class="button button-dark cart-checkout-button" type="submit">ยืนยันคำสั่งซื้อ (ทดลอง) <span aria-hidden="true">↗</span></button>
+						</form>
+						<a class="button button-dark cart-checkout-button" href="cart.html">กลับไปที่ตะกร้า <span aria-hidden="true">↗</span></a>
+						<a class="cart-continue-link" href="products.html">เลือกซื้อสินค้าต่อ</a>
+					</aside>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer" id="footer">
+			<div class="footer-inner page-shell">
+				<div class="footer-brand-block">
+					<a class="brand footer-brand" href="../index.html#home"><span class="brand-mark" aria-hidden="true">S<span>H</span></span><span class="brand-name">SecondHand<span>-Store</span><small>PRE-LOVED, RE-ADMIRED</small></span></a>
+					<p>ส่งต่อของดี ให้สไตล์ไปต่อ</p>
+				</div>
+				<div class="footer-links"><strong>เลือกชม</strong><a href="../index.html#collections">หมวดสินค้า</a><a href="products.html">สินค้าทั้งหมด</a></div>
+				<div class="footer-links"><strong>ติดต่อร้าน</strong><a href="mailto:hello@secondhand-store.example">hello@secondhand-store.example</a><span>เปิดทุกวัน 10:00–18:00 น.</span></div>
+				<div class="footer-stamp" aria-hidden="true">GOOD<br />FINDS<br /><span>LIVE ON.</span></div>
+			</div>
+			<div class="footer-bottom page-shell"><span>© 2026 SecondHand-Store</span><span>FIND IT. LOVE IT. PASS IT ON.</span></div>
+		</footer>
+	</body>
+</html>

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="th">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f7f7f3" />
+		<title>ประวัติการสั่งซื้อ | SecondHand-Store</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/style.css" />
+		<link rel="stylesheet" href="../css/home.css" />
+		<link rel="stylesheet" href="../css/auth.css" />
+		<link rel="stylesheet" href="../css/responsive.css" />
+		<script src="../js/auth.js" defer></script>
+	</head>
+	<body data-auth-menu="true" data-order-history-page="true">
+		<header class="site-header">
+			<div class="header-inner">
+				<a class="brand" href="../index.html#home" aria-label="SecondHand-Store หน้าหลัก">
+					<span class="brand-mark" aria-hidden="true">S<span>H</span></span>
+					<span class="brand-name">SecondHand<span>-Store</span><small>PRE-LOVED, RE-ADMIRED</small></span>
+				</a>
+				<button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainNav"><span></span><span></span></button>
+				<nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+					<a class="nav-link" href="../index.html#home">หน้าหลัก</a>
+					<a class="nav-link" href="products.html#catalog">หมวดสินค้า</a>
+					<a class="nav-link" href="products.html">สินค้าทั้งหมด</a>
+					<a class="nav-link" href="cart.html">ตะกร้า <span class="cart-nav-count" id="cartCount">0</span></a>
+					<a class="nav-link is-current" data-member-link href="profile.html">บัญชีของฉัน</a>
+				</nav>
+			</div>
+		</header>
+		<main class="profile-page page-shell">
+			<nav class="detail-breadcrumb" aria-label="เส้นทางนำทาง"><a href="../index.html#home">หน้าหลัก</a><span aria-hidden="true">/</span><a href="profile.html">บัญชีของฉัน</a><span aria-hidden="true">/</span><span>ประวัติการสั่งซื้อ</span></nav>
+			<div class="profile-heading">
+				<div><p class="eyebrow eyebrow-dark">YOUR ORDERS</p><h1>ประวัติการสั่งซื้อ</h1><p id="orderHistoryGreeting" class="auth-intro"></p></div>
+				<a class="button profile-logout" href="logout.html">ออกจากระบบ</a>
+			</div>
+			<section aria-label="ค้นหาและกรองประวัติการสั่งซื้อ">
+				<div class="order-history-controls" role="search">
+					<label for="orderSearch">ค้นหาเลขที่คำสั่งซื้อ
+						<input id="orderSearch" type="search" placeholder="เช่น SH-..." autocomplete="off" />
+					</label>
+					<label for="orderStatusFilter">สถานะ
+						<select id="orderStatusFilter">
+							<option value="">ทุกสถานะ</option>
+							<option value="รอการชำระเงิน">รอการชำระเงิน</option>
+							<option value="รอตรวจสอบการชำระเงิน">รอตรวจสอบการชำระเงิน</option>
+							<option value="กำลังเตรียมสินค้า">กำลังเตรียมสินค้า</option>
+							<option value="กำลังจัดส่ง">กำลังจัดส่ง</option>
+							<option value="จัดส่งสำเร็จ">จัดส่งสำเร็จ</option>
+							<option value="ยกเลิกคำสั่งซื้อ">ยกเลิกคำสั่งซื้อ</option>
+						</select>
+					</label>
+					<label for="orderSort">เรียงตาม
+						<select id="orderSort">
+							<option value="desc">วันที่ล่าสุด</option>
+							<option value="asc">วันที่เก่าสุด</option>
+						</select>
+					</label>
+				</div>
+				<p id="orderHistoryEmpty" class="order-history-empty" hidden>ยังไม่มีประวัติการสั่งซื้อ</p>
+				<div class="order-history-list" id="orderHistoryList"></div>
+			</section>
+		</main>
+		<dialog class="order-detail-dialog" id="orderDetailDialog" aria-labelledby="orderDetailTitle"><div id="orderDetailContent"></div></dialog>
+		<footer class="site-footer"><div class="footer-bottom page-shell"><span>© 2026 SecondHand-Store</span><a href="profile.html">กลับบัญชีของฉัน</a></div></footer>
+	</body>
+</html>

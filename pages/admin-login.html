@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="th">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>เข้าสู่ระบบผู้ดูแล | SecondHand-Store</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/style.css" />
+		<link rel="stylesheet" href="../css/admin.css" />
+		<script src="../js/admin.js" defer></script>
+	</head>
+	<body class="admin-login-body">
+		<main class="admin-login-card">
+			<a class="admin-brand" href="../index.html" aria-label="SecondHand-Store หน้าหลัก">
+				<span class="admin-brand-mark">S<span>H</span></span>
+				<span>SecondHand-Store<small>ADMINISTRATION</small></span>
+			</a>
+			<p class="admin-eyebrow">STAFF ACCESS</p>
+			<h1>เข้าสู่ระบบผู้ดูแลร้าน</h1>
+			<p class="admin-login-demo">โหมดทดลอง: การยืนยันตัวตนอยู่ในเบราว์เซอร์เท่านั้น ระบบใช้งานจริงต้องเชื่อม Backend และตรวจสิทธิ์ฝั่งเซิร์ฟเวอร์</p>
+			<form id="adminLoginForm" class="admin-login-form">
+				<label for="adminUsername">ชื่อผู้ดูแล</label>
+				<input id="adminUsername" name="username" type="text" value="krapaomookrob" autocomplete="username" required />
+				<label for="adminPassword">รหัสผ่าน</label>
+				<input id="adminPassword" name="password" type="password" value="" autocomplete="current-password" required />
+				<p class="admin-login-hint">ชื่อผู้ดูแล: krapaomookrob</p>
+				<p id="adminLoginMessage" class="admin-login-message" role="alert"></p>
+				<button class="admin-primary-button" type="submit">เข้าสู่ระบบ <span aria-hidden="true">↗</span></button>
+			</form>
+			<a class="admin-back-link" href="../index.html">กลับหน้าเว็บไซต์ลูกค้า</a>
+		</main>
+	</body>
+</html>

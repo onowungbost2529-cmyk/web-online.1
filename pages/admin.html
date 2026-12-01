@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="th">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Admin Dashboard | SecondHand-Store</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/style.css" />
+		<link rel="stylesheet" href="../css/admin.css" />
+		<script src="../js/products.js" defer></script>
+		<script src="../js/admin.js" defer></script>
+	</head>
+	<body class="admin-body" data-admin-page="true">
+		<aside class="admin-sidebar" id="adminSidebar">
+			<div class="admin-sidebar-head">
+				<a class="admin-brand" href="admin.html">
+					<span class="admin-brand-mark">S<span>H</span></span>
+					<span>SecondHand-Store<small>ADMINISTRATION</small></span>
+				</a>
+				<button class="admin-sidebar-close" type="button" id="adminSidebarClose" aria-label="ปิดเมนู">×</button>
+			</div>
+			<nav class="admin-menu" aria-label="เมนูผู้ดูแล">
+				<button type="button" class="admin-menu-item is-active" data-admin-view="dashboard"><span class="admin-menu-icon">▦</span>Dashboard</button>
+				<button type="button" class="admin-menu-item" data-admin-view="products"><span class="admin-menu-icon">□</span>จัดการสินค้า</button>
+				<button type="button" class="admin-menu-item" data-admin-view="product-add"><span class="admin-menu-icon">＋</span>เพิ่มสินค้า</button>
+				<button type="button" class="admin-menu-item" data-admin-view="categories"><span class="admin-menu-icon">◫</span>จัดการหมวดหมู่</button>
+				<button type="button" class="admin-menu-item" data-admin-view="orders"><span class="admin-menu-icon">≡</span>จัดการคำสั่งซื้อ</button>
+				<button type="button" class="admin-menu-item" data-admin-view="members"><span class="admin-menu-icon">○</span>จัดการสมาชิก</button>
+				<button type="button" class="admin-menu-item" data-admin-view="reports"><span class="admin-menu-icon">⌁</span>รายงานยอดขาย</button>
+				<button type="button" class="admin-menu-item" data-admin-view="settings"><span class="admin-menu-icon">⚙</span>ตั้งค่าร้านค้า</button>
+			</nav>
+			<button type="button" class="admin-menu-item admin-logout" id="adminLogout"><span class="admin-menu-icon">↪</span>ออกจากระบบ</button>
+		</aside>
+		<div class="admin-sidebar-overlay" id="adminSidebarOverlay"></div>
+		<main class="admin-main">
+			<header class="admin-topbar">
+				<button class="admin-menu-toggle" type="button" id="adminMenuToggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+				<div>
+					<p class="admin-topbar-kicker">SecondHand-Store</p>
+					<strong id="adminTopbarTitle">ภาพรวมร้านค้า</strong>
+				</div>
+				<div class="admin-user">
+					<span class="admin-user-avatar">A</span>
+					<div><strong>ผู้ดูแลร้าน</strong><span>Administrator</span></div>
+				</div>
+			</header>
+
+			<section class="admin-content" data-admin-section="dashboard">
+				<div class="admin-page-heading"><div><p class="admin-eyebrow">OVERVIEW</p><h1>ภาพรวมร้านค้า</h1></div><span id="adminToday"></span></div>
+				<div class="admin-warning">ข้อมูลการขายถือเป็นข้อมูลจริงจากคำสั่งซื้อใน LocalStorage เท่านั้น ไม่มีการชำระเงินจริง และไม่มีค่าใช้จ่ายสมมติ</div>
+				<div class="admin-stat-grid" id="adminStats"></div>
+				<div class="admin-dashboard-grid">
+					<section class="admin-panel"><div class="admin-panel-heading"><div><p class="admin-eyebrow">RECENT ORDERS</p><h2>คำสั่งซื้อล่าสุด</h2></div><button type="button" class="admin-text-button" data-go-view="orders">ดูทั้งหมด</button></div><div id="adminRecentOrders" class="admin-table-wrap"></div></section>
+					<section class="admin-panel"><div class="admin-panel-heading"><div><p class="admin-eyebrow">NEWEST PRODUCTS</p><h2>สินค้าที่เพิ่มล่าสุด</h2></div><button type="button" class="admin-text-button" data-go-view="product-add">เพิ่มสินค้า</button></div><div id="adminLatestProducts"></div></section>
+				</div>
+			</section>
+
+			<section class="admin-content" data-admin-section="products" hidden>
+				<div class="admin-page-heading"><div><p class="admin-eyebrow">CATALOG</p><h1>จัดการสินค้า</h1></div><button type="button" class="admin-primary-button" data-go-view="product-add">＋ เพิ่มสินค้า</button></div>
+				<div class="admin-toolbar"><label>ค้นหา<input id="adminProductSearch" type="search" placeholder="ชื่อหรือรหัสสินค้า" /></label><label>หมวดหมู่<select id="adminProductCategory"><option value="">ทั้งหมด</option><option value="เสื้อผ้า">เสื้อผ้า</option><option value="รองเท้า">รองเท้า</option><option value="หมวก">หมวก</option></select></label></div>
+				<div id="adminProductTable" class="admin-table-wrap"></div>
+			</section>
+
+			<section class="admin-content" data-admin-section="product-add" hidden>
+				<div class="admin-page-heading"><div><p class="admin-eyebrow">PRODUCT FORM</p><h1 id="adminProductFormTitle">เพิ่มสินค้า</h1></div></div>
+				<form class="admin-form-card" id="adminProductForm">
+					<input type="hidden" name="id" />
+					<div class="admin-form-grid">
+						<label>ชื่อสินค้า<input name="name" required maxlength="120" /></label>
+						<label>หมวดหมู่<select name="category" required><option value="เสื้อผ้า">เสื้อผ้า</option><option value="รองเท้า">รองเท้า</option><option value="หมวก">หมวก</option></select></label>
+						<label>ราคา (บาท)<input name="price" type="number" min="1" step="1" required /></label>
+						<label>จำนวนสต็อก<input name="stock" type="number" min="0" step="1" required /></label>
+						<label>สภาพ<select name="conditionLevel" required><option value="ใหม่มาก">ใหม่มาก</option><option value="ดีมาก">ดีมาก</option><option value="ดี">ดี</option><option value="มีตำหนิ">มีตำหนิ</option></select></label>
+						<label>URL รูปภาพหลัก<input name="image" type="url" required placeholder="https://..." /></label>
+						<label class="admin-full-field">รายละเอียด<textarea name="description" rows="4" required></textarea></label>
+						<label class="admin-full-field">รายละเอียดตำหนิ<input name="defects" required /></label>
+						<label class="admin-full-field">ขนาด/รายละเอียด<input name="measurements" required /></label>
+					</div>
+					<p id="adminProductMessage" class="admin-form-message" role="status"></p>
+					<div class="admin-form-actions"><button type="button" class="admin-secondary-button" data-go-view="products">ยกเลิก</button><button type="submit" class="admin-primary-button">บันทึกสินค้า</button></div>
+				</form>
+			</section>
+
+			<section class="admin-content" data-admin-section="categories" hidden>
+				<div class="admin-page-heading"><div><p class="admin-eyebrow">CATEGORIES</p><h1>จัดการหมวดหมู่</h1></div></div>
+				<div id="adminCategoryGrid" class="admin-category-grid"></div>
+			</section>
+
+			<section class="admin-content" data-admin-section="orders" hidden>
+				<div class="admin-page-heading"><div><p class="admin-eyebrow">ORDERS</p><h1>จัดการคำสั่งซื้อ</h1></div></div>
+				<div class="admin-toolbar"><label>ค้นหา<input id="adminOrderSearch" type="search" placeholder="หมายเลขคำสั่งซื้อ" /></label><label>สถานะ<select id="adminOrderStatus"><option value="">ทุกสถานะ</option><option value="รอการชำระเงิน">รอการชำระเงิน</option><option value="รอตรวจสอบการชำระเงิน">รอตรวจสอบการชำระเงิน</option><option value="กำลังเตรียมสินค้า">กำลังเตรียมสินค้า</option><option value="กำลังจัดส่ง">กำลังจัดส่ง</option><option value="จัดส่งสำเร็จ">จัดส่งสำเร็จ</option><option value="ยกเลิกคำสั่งซื้อ">ยกเลิกคำสั่งซื้อ</option></select></label></div>
+				<div id="adminOrderTable" class="admin-table-wrap"></div>
+			</section>
+
+			<section class="admin-content" data-admin-section="members" hidden>
+				<div class="admin-page-heading"><div><p class="admin-eyebrow">MEMBERS</p><h1>จัดการสมาชิก</h1></div></div>
+				<div id="adminMemberTable" class="admin-table-wrap"></div>
+			</section>
+
+			<section class="admin-content" data-admin-section="reports" hidden>
+				<div class="admin-page-heading"><div><p class="admin-eyebrow">SALES REPORT</p><h1>รายงานยอดขาย</h1></div></div>
+				<div id="adminReportStats" class="admin-stat-grid"></div>
+				<section class="admin-panel"><div class="admin-panel-heading"><div><p class="admin-eyebrow">DELIVERED ORDERS</p><h2>คำสั่งซื้อที่จัดส่งสำเร็จ</h2></div></div><div id="adminReportTable" class="admin-table-wrap"></div></section>
+			</section>
+
+			<section class="admin-content" data-admin-section="settings" hidden>
+				<div class="admin-page-heading"><div><p class="admin-eyebrow">STORE SETTINGS</p><h1>ตั้งค่าร้านค้า</h1></div></div>
+				<form class="admin-form-card" id="adminSettingsForm">
+					<div class="admin-form-grid">
+						<label>ชื่อร้าน<input name="storeName" required /></label>
+						<label>อีเมลติดต่อ<input name="email" type="email" required /></label>
+						<label>เบอร์โทรติดต่อ<input name="phone" required /></label>
+						<label>ค่าจัดส่ง (บาท)<input name="shippingFee" type="number" min="0" step="1" required /></label>
+						<label class="admin-full-field">ที่อยู่ร้าน<textarea name="address" rows="3" required></textarea></label>
+					</div>
+					<p id="adminSettingsMessage" class="admin-form-message" role="status"></p>
+					<div class="admin-form-actions"><button type="reset" class="admin-secondary-button">คืนค่า</button><button type="submit" class="admin-primary-button">บันทึกการตั้งค่า</button></div>
+				</form>
+			</section>
+		</main>
+		<dialog class="admin-dialog" id="adminDialog"><div id="adminDialogContent"></div></dialog>
+	</body>
+</html>

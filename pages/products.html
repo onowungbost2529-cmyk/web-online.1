@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="th">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="theme-color" content="#f7f7f3" />
+		<meta name="description" content="เลือกชมเสื้อผ้า รองเท้า และหมวกมือสองสภาพดีจาก SecondHand-Store" />
+		<title>สินค้าทั้งหมด | SecondHand-Store</title>
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+		<link rel="stylesheet" href="../css/style.css" />
+		<link rel="stylesheet" href="../css/home.css" />
+		<link rel="stylesheet" href="../css/products.css" />
+		<link rel="stylesheet" href="../css/responsive.css" />
+		<script src="../js/products.js" defer></script>
+		<script src="../js/auth.js" defer></script>
+	</head>
+	<body>
+		<header class="site-header">
+			<div class="header-inner">
+				<a class="brand" href="../index.html#home" aria-label="SecondHand-Store หน้าหลัก">
+					<span class="brand-mark" aria-hidden="true">S<span>H</span></span>
+					<span class="brand-name">SecondHand<span>-Store</span><small>PRE-LOVED, RE-ADMIRED</small></span>
+				</a>
+				<button class="menu-toggle" id="menuToggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainNav">
+					<span></span><span></span>
+				</button>
+				<nav class="main-nav" id="mainNav" aria-label="เมนูหลัก">
+					<a class="nav-link" href="../index.html#home">หน้าหลัก</a>
+					<a class="nav-link is-current" href="#catalog" aria-current="page">หมวดสินค้า</a>
+					<a class="nav-link" href="#catalog">สินค้าทั้งหมด</a>
+					<a class="nav-link" href="#footer">เกี่ยวกับเรา</a>
+					<a class="nav-link" href="cart.html">ตะกร้า <span class="cart-nav-count" id="cartCount">0</span></a>
+					<a class="nav-link" data-member-link href="login.html">เข้าสู่ระบบ</a>
+				</nav>
+				<form class="search-form" id="searchForm" role="search">
+					<label class="visually-hidden" for="searchInput">ค้นหาสินค้า</label>
+					<span class="search-symbol" aria-hidden="true">⌕</span>
+					<input id="searchInput" type="search" placeholder="ค้นหาของชิ้นโปรด" autocomplete="off" />
+					<button type="submit" aria-label="ค้นหา">ค้นหา</button>
+				</form>
+			</div>
+		</header>
+
+		<main>
+			<section class="catalog-intro page-shell" aria-labelledby="catalogTitle">
+				<div>
+					<p class="eyebrow eyebrow-dark"><span></span> SECONDHAND, SELECTED WITH CARE</p>
+					<h1 id="catalogTitle">ของดีที่มีเรื่องราว<br /><span>รอให้คุณได้ใส่อีกครั้ง</span></h1>
+					<p class="catalog-intro-copy">แฟชั่นมือสองคัดสภาพ พร้อมส่งต่อให้สไตล์ของคุณไปต่อ</p>
+				</div>
+				<p class="catalog-edition">THE FULL<br />COLLECTION <span>— 2026</span></p>
+			</section>
+
+			<section class="catalog-section" id="catalog" aria-label="รายการสินค้าทั้งหมด">
+				<div class="page-shell">
+					<div class="catalog-toolbar">
+						<div class="catalog-category-control" role="group" aria-label="กรองสินค้าตามหมวดหมู่">
+							<span class="toolbar-label">หมวดสินค้า</span>
+							<button class="catalog-filter is-selected" type="button" data-category="ทั้งหมด" aria-pressed="true">ทั้งหมด</button>
+							<button class="catalog-filter" type="button" data-category="เสื้อผ้า" aria-pressed="false">เสื้อผ้ามือสอง</button>
+							<button class="catalog-filter" type="button" data-category="รองเท้า" aria-pressed="false">รองเท้ามือสอง</button>
+							<button class="catalog-filter" type="button" data-category="หมวก" aria-pressed="false">หมวกมือสอง</button>
+						</div>
+						<label class="sort-control"><span>เรียงราคา</span>
+							<select id="sortSelect" aria-label="เรียงราคาสินค้า">
+								<option value="featured">สินค้าแนะนำ</option>
+								<option value="price-asc">ราคาน้อยไปมาก</option>
+								<option value="price-desc">ราคามากไปน้อย</option>
+							</select>
+						</label>
+					</div>
+
+					<div class="catalog-result-line"><p id="resultCount" aria-live="polite"></p><span>ทุกชิ้นผ่านการตรวจสภาพก่อนลงขาย</span></div>
+					<div class="catalog-product-grid" id="productGrid"></div>
+					<div class="catalog-empty" id="emptyState" hidden>
+						<span aria-hidden="true">⌕</span>
+						<h2>ยังไม่พบสินค้าที่ค้นหา</h2>
+						<p>ลองใช้คำค้นอื่น หรือเลือกดูสินค้าทั้งหมด</p>
+						<button class="button button-dark" id="resetFilters" type="button">ล้างตัวกรอง <span aria-hidden="true">↗</span></button>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="site-footer" id="footer">
+			<div class="footer-inner page-shell">
+				<div class="footer-brand-block">
+					<a class="brand footer-brand" href="../index.html#home"><span class="brand-mark" aria-hidden="true">S<span>H</span></span><span class="brand-name">SecondHand<span>-Store</span><small>PRE-LOVED, RE-ADMIRED</small></span></a>
+					<p>ส่งต่อของดี ให้สไตล์ไปต่อ</p>
+				</div>
+				<div class="footer-links"><strong>เลือกชม</strong><a href="../index.html#collections">หมวดสินค้า</a><a href="#catalog">สินค้าทั้งหมด</a></div>
+				<div class="footer-links"><strong>ติดต่อร้าน</strong><a href="mailto:hello@secondhand-store.example">hello@secondhand-store.example</a><span>เปิดทุกวัน 10:00–18:00 น.</span></div>
+				<div class="footer-stamp" aria-hidden="true">GOOD<br />FINDS<br /><span>LIVE ON.</span></div>
+			</div>
+			<div class="footer-bottom page-shell"><span>© 2026 SecondHand-Store</span><span>FIND IT. LOVE IT. PASS IT ON.</span></div>
+		</footer>
+
+	</body>
+</html>
